@@ -1,0 +1,848 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x92132556BDC3AFE7",
+      "device": "xc7z020clg484-1",
+      "gen_directory": "../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all",
+      "name": "sim_all",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2021.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "axi_ad9361_0": "",
+      "axi_vip_0": ""
+    },
+    "ports": {
+      "rx_clk_in_p": {
+        "direction": "I"
+      },
+      "rx_clk_in_n": {
+        "direction": "I"
+      },
+      "rx_frame_in_p": {
+        "direction": "I"
+      },
+      "rx_frame_in_n": {
+        "direction": "I"
+      },
+      "rx_data_in_p": {
+        "direction": "I",
+        "left": "5",
+        "right": "0"
+      },
+      "rx_data_in_n": {
+        "direction": "I",
+        "left": "5",
+        "right": "0"
+      },
+      "dac_sync_in": {
+        "direction": "I"
+      },
+      "tdd_sync": {
+        "direction": "I"
+      },
+      "gps_pps": {
+        "direction": "I"
+      },
+      "delay_clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sim_all_delay_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sim_all_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "adc_dovf": {
+        "direction": "I"
+      },
+      "dac_data_i0": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "dac_data_q0": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "dac_data_i1": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "dac_data_q1": {
+        "direction": "I",
+        "left": "15",
+        "right": "0"
+      },
+      "dac_dunf": {
+        "direction": "I"
+      },
+      "s_axi_aclk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sim_all_s_axi_aclk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "s_axi_aresetn": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "up_enable": {
+        "direction": "I"
+      },
+      "up_txnrx": {
+        "direction": "I"
+      },
+      "up_dac_gpio_in": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "up_adc_gpio_in": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "tx_clk_out_p": {
+        "direction": "O"
+      },
+      "tx_clk_out_n": {
+        "direction": "O"
+      },
+      "tx_frame_out_p": {
+        "direction": "O"
+      },
+      "tx_frame_out_n": {
+        "direction": "O"
+      },
+      "tx_data_out_p": {
+        "direction": "O",
+        "left": "5",
+        "right": "0"
+      },
+      "tx_data_out_n": {
+        "direction": "O",
+        "left": "5",
+        "right": "0"
+      },
+      "enable": {
+        "direction": "O"
+      },
+      "txnrx": {
+        "direction": "O"
+      },
+      "dac_sync_out": {
+        "direction": "O"
+      },
+      "tdd_sync_cntr": {
+        "direction": "O"
+      },
+      "gps_pps_irq": {
+        "type": "intr",
+        "direction": "O",
+        "parameters": {
+          "PortWidth": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "SENSITIVITY": {
+            "value": "LEVEL_HIGH",
+            "value_src": "const_prop"
+          }
+        }
+      },
+      "l_clk": {
+        "type": "clk",
+        "direction": "O",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sim_all_axi_ad9361_0_0_l_clk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "rst": {
+        "type": "rst",
+        "direction": "O",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH",
+            "value_src": "const_prop"
+          }
+        }
+      },
+      "adc_enable_i0": {
+        "direction": "O"
+      },
+      "adc_valid_i0": {
+        "direction": "O"
+      },
+      "adc_data_i0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "adc_enable_q0": {
+        "direction": "O"
+      },
+      "adc_valid_q0": {
+        "direction": "O"
+      },
+      "adc_data_q0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "adc_enable_i1": {
+        "direction": "O"
+      },
+      "adc_valid_i1": {
+        "direction": "O"
+      },
+      "adc_data_i1": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "adc_enable_q1": {
+        "direction": "O"
+      },
+      "adc_valid_q1": {
+        "direction": "O"
+      },
+      "adc_data_q1": {
+        "direction": "O",
+        "left": "15",
+        "right": "0"
+      },
+      "adc_r1_mode": {
+        "direction": "O"
+      },
+      "dac_enable_i0": {
+        "direction": "O"
+      },
+      "dac_valid_i0": {
+        "direction": "O"
+      },
+      "dac_enable_q0": {
+        "direction": "O"
+      },
+      "dac_valid_q0": {
+        "direction": "O"
+      },
+      "dac_enable_i1": {
+        "direction": "O"
+      },
+      "dac_valid_i1": {
+        "direction": "O"
+      },
+      "dac_enable_q1": {
+        "direction": "O"
+      },
+      "dac_valid_q1": {
+        "direction": "O"
+      },
+      "dac_r1_mode": {
+        "direction": "O"
+      },
+      "up_dac_gpio_out": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "up_adc_gpio_out": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "aclk_0": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "aresetn_0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "sim_all_aclk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "aresetn_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "components": {
+      "axi_ad9361_0": {
+        "vlnv": "analog.com:user:axi_ad9361:1.0",
+        "xci_name": "sim_all_axi_ad9361_0_0",
+        "xci_path": "ip/sim_all_axi_ad9361_0_0/sim_all_axi_ad9361_0_0.xci",
+        "inst_hier_path": "axi_ad9361_0"
+      },
+      "axi_vip_0": {
+        "vlnv": "xilinx.com:ip:axi_vip:1.1",
+        "xci_name": "sim_all_axi_vip_0_0",
+        "xci_path": "ip/sim_all_axi_vip_0_0/sim_all_axi_vip_0_0.xci",
+        "inst_hier_path": "axi_vip_0",
+        "parameters": {
+          "ADDR_WIDTH": {
+            "value": "32"
+          },
+          "DATA_WIDTH": {
+            "value": "32"
+          },
+          "HAS_BRESP": {
+            "value": "1"
+          },
+          "HAS_PROT": {
+            "value": "1"
+          },
+          "HAS_RRESP": {
+            "value": "1"
+          },
+          "HAS_WSTRB": {
+            "value": "1"
+          },
+          "INTERFACE_MODE": {
+            "value": "MASTER"
+          },
+          "PROTOCOL": {
+            "value": "AXI4LITE"
+          },
+          "READ_WRITE_MODE": {
+            "value": "READ_WRITE"
+          }
+        },
+        "interface_ports": {
+          "M_AXI": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "Master_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "Master_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "axi_vip_0_M_AXI": {
+        "interface_ports": [
+          "axi_vip_0/M_AXI",
+          "axi_ad9361_0/s_axi"
+        ]
+      }
+    },
+    "nets": {
+      "aclk_0_1": {
+        "ports": [
+          "aclk_0",
+          "axi_vip_0/aclk",
+          "axi_ad9361_0/s_axi_aclk"
+        ]
+      },
+      "adc_dovf_1": {
+        "ports": [
+          "adc_dovf",
+          "axi_ad9361_0/adc_dovf"
+        ]
+      },
+      "aresetn_0_1": {
+        "ports": [
+          "aresetn_0",
+          "axi_vip_0/aresetn",
+          "axi_ad9361_0/s_axi_aresetn"
+        ]
+      },
+      "axi_ad9361_0_adc_data_i0": {
+        "ports": [
+          "axi_ad9361_0/adc_data_i0",
+          "adc_data_i0"
+        ]
+      },
+      "axi_ad9361_0_adc_data_i1": {
+        "ports": [
+          "axi_ad9361_0/adc_data_i1",
+          "adc_data_i1"
+        ]
+      },
+      "axi_ad9361_0_adc_data_q0": {
+        "ports": [
+          "axi_ad9361_0/adc_data_q0",
+          "adc_data_q0"
+        ]
+      },
+      "axi_ad9361_0_adc_data_q1": {
+        "ports": [
+          "axi_ad9361_0/adc_data_q1",
+          "adc_data_q1"
+        ]
+      },
+      "axi_ad9361_0_adc_enable_i0": {
+        "ports": [
+          "axi_ad9361_0/adc_enable_i0",
+          "adc_enable_i0"
+        ]
+      },
+      "axi_ad9361_0_adc_enable_i1": {
+        "ports": [
+          "axi_ad9361_0/adc_enable_i1",
+          "adc_enable_i1"
+        ]
+      },
+      "axi_ad9361_0_adc_enable_q0": {
+        "ports": [
+          "axi_ad9361_0/adc_enable_q0",
+          "adc_enable_q0"
+        ]
+      },
+      "axi_ad9361_0_adc_enable_q1": {
+        "ports": [
+          "axi_ad9361_0/adc_enable_q1",
+          "adc_enable_q1"
+        ]
+      },
+      "axi_ad9361_0_adc_r1_mode": {
+        "ports": [
+          "axi_ad9361_0/adc_r1_mode",
+          "adc_r1_mode"
+        ]
+      },
+      "axi_ad9361_0_adc_valid_i0": {
+        "ports": [
+          "axi_ad9361_0/adc_valid_i0",
+          "adc_valid_i0"
+        ]
+      },
+      "axi_ad9361_0_adc_valid_i1": {
+        "ports": [
+          "axi_ad9361_0/adc_valid_i1",
+          "adc_valid_i1"
+        ]
+      },
+      "axi_ad9361_0_adc_valid_q0": {
+        "ports": [
+          "axi_ad9361_0/adc_valid_q0",
+          "adc_valid_q0"
+        ]
+      },
+      "axi_ad9361_0_adc_valid_q1": {
+        "ports": [
+          "axi_ad9361_0/adc_valid_q1",
+          "adc_valid_q1"
+        ]
+      },
+      "axi_ad9361_0_dac_enable_i0": {
+        "ports": [
+          "axi_ad9361_0/dac_enable_i0",
+          "dac_enable_i0"
+        ]
+      },
+      "axi_ad9361_0_dac_enable_i1": {
+        "ports": [
+          "axi_ad9361_0/dac_enable_i1",
+          "dac_enable_i1"
+        ]
+      },
+      "axi_ad9361_0_dac_enable_q0": {
+        "ports": [
+          "axi_ad9361_0/dac_enable_q0",
+          "dac_enable_q0"
+        ]
+      },
+      "axi_ad9361_0_dac_enable_q1": {
+        "ports": [
+          "axi_ad9361_0/dac_enable_q1",
+          "dac_enable_q1"
+        ]
+      },
+      "axi_ad9361_0_dac_r1_mode": {
+        "ports": [
+          "axi_ad9361_0/dac_r1_mode",
+          "dac_r1_mode"
+        ]
+      },
+      "axi_ad9361_0_dac_sync_out": {
+        "ports": [
+          "axi_ad9361_0/dac_sync_out",
+          "dac_sync_out"
+        ]
+      },
+      "axi_ad9361_0_dac_valid_i0": {
+        "ports": [
+          "axi_ad9361_0/dac_valid_i0",
+          "dac_valid_i0"
+        ]
+      },
+      "axi_ad9361_0_dac_valid_i1": {
+        "ports": [
+          "axi_ad9361_0/dac_valid_i1",
+          "dac_valid_i1"
+        ]
+      },
+      "axi_ad9361_0_dac_valid_q0": {
+        "ports": [
+          "axi_ad9361_0/dac_valid_q0",
+          "dac_valid_q0"
+        ]
+      },
+      "axi_ad9361_0_dac_valid_q1": {
+        "ports": [
+          "axi_ad9361_0/dac_valid_q1",
+          "dac_valid_q1"
+        ]
+      },
+      "axi_ad9361_0_enable": {
+        "ports": [
+          "axi_ad9361_0/enable",
+          "enable"
+        ]
+      },
+      "axi_ad9361_0_gps_pps_irq": {
+        "ports": [
+          "axi_ad9361_0/gps_pps_irq",
+          "gps_pps_irq"
+        ]
+      },
+      "axi_ad9361_0_l_clk": {
+        "ports": [
+          "axi_ad9361_0/l_clk",
+          "l_clk"
+        ]
+      },
+      "axi_ad9361_0_rst": {
+        "ports": [
+          "axi_ad9361_0/rst",
+          "rst"
+        ]
+      },
+      "axi_ad9361_0_tdd_sync_cntr": {
+        "ports": [
+          "axi_ad9361_0/tdd_sync_cntr",
+          "tdd_sync_cntr"
+        ]
+      },
+      "axi_ad9361_0_tx_clk_out_n": {
+        "ports": [
+          "axi_ad9361_0/tx_clk_out_n",
+          "tx_clk_out_n"
+        ]
+      },
+      "axi_ad9361_0_tx_clk_out_p": {
+        "ports": [
+          "axi_ad9361_0/tx_clk_out_p",
+          "tx_clk_out_p"
+        ]
+      },
+      "axi_ad9361_0_tx_data_out_n": {
+        "ports": [
+          "axi_ad9361_0/tx_data_out_n",
+          "tx_data_out_n"
+        ]
+      },
+      "axi_ad9361_0_tx_data_out_p": {
+        "ports": [
+          "axi_ad9361_0/tx_data_out_p",
+          "tx_data_out_p"
+        ]
+      },
+      "axi_ad9361_0_tx_frame_out_n": {
+        "ports": [
+          "axi_ad9361_0/tx_frame_out_n",
+          "tx_frame_out_n"
+        ]
+      },
+      "axi_ad9361_0_tx_frame_out_p": {
+        "ports": [
+          "axi_ad9361_0/tx_frame_out_p",
+          "tx_frame_out_p"
+        ]
+      },
+      "axi_ad9361_0_txnrx": {
+        "ports": [
+          "axi_ad9361_0/txnrx",
+          "txnrx"
+        ]
+      },
+      "axi_ad9361_0_up_adc_gpio_out": {
+        "ports": [
+          "axi_ad9361_0/up_adc_gpio_out",
+          "up_adc_gpio_out"
+        ]
+      },
+      "axi_ad9361_0_up_dac_gpio_out": {
+        "ports": [
+          "axi_ad9361_0/up_dac_gpio_out",
+          "up_dac_gpio_out"
+        ]
+      },
+      "clk_1": {
+        "ports": [
+          "clk",
+          "axi_ad9361_0/clk"
+        ]
+      },
+      "dac_data_i0_1": {
+        "ports": [
+          "dac_data_i0",
+          "axi_ad9361_0/dac_data_i0"
+        ]
+      },
+      "dac_data_i1_1": {
+        "ports": [
+          "dac_data_i1",
+          "axi_ad9361_0/dac_data_i1"
+        ]
+      },
+      "dac_data_q0_1": {
+        "ports": [
+          "dac_data_q0",
+          "axi_ad9361_0/dac_data_q0"
+        ]
+      },
+      "dac_data_q1_1": {
+        "ports": [
+          "dac_data_q1",
+          "axi_ad9361_0/dac_data_q1"
+        ]
+      },
+      "dac_dunf_1": {
+        "ports": [
+          "dac_dunf",
+          "axi_ad9361_0/dac_dunf"
+        ]
+      },
+      "dac_sync_in_1": {
+        "ports": [
+          "dac_sync_in",
+          "axi_ad9361_0/dac_sync_in"
+        ]
+      },
+      "delay_clk_1": {
+        "ports": [
+          "delay_clk",
+          "axi_ad9361_0/delay_clk"
+        ]
+      },
+      "gps_pps_1": {
+        "ports": [
+          "gps_pps",
+          "axi_ad9361_0/gps_pps"
+        ]
+      },
+      "rx_clk_in_n_1": {
+        "ports": [
+          "rx_clk_in_n",
+          "axi_ad9361_0/rx_clk_in_n"
+        ]
+      },
+      "rx_clk_in_p_1": {
+        "ports": [
+          "rx_clk_in_p",
+          "axi_ad9361_0/rx_clk_in_p"
+        ]
+      },
+      "rx_data_in_n_1": {
+        "ports": [
+          "rx_data_in_n",
+          "axi_ad9361_0/rx_data_in_n"
+        ]
+      },
+      "rx_data_in_p_1": {
+        "ports": [
+          "rx_data_in_p",
+          "axi_ad9361_0/rx_data_in_p"
+        ]
+      },
+      "rx_frame_in_n_1": {
+        "ports": [
+          "rx_frame_in_n",
+          "axi_ad9361_0/rx_frame_in_n"
+        ]
+      },
+      "rx_frame_in_p_1": {
+        "ports": [
+          "rx_frame_in_p",
+          "axi_ad9361_0/rx_frame_in_p"
+        ]
+      },
+      "tdd_sync_1": {
+        "ports": [
+          "tdd_sync",
+          "axi_ad9361_0/tdd_sync"
+        ]
+      },
+      "up_adc_gpio_in_1": {
+        "ports": [
+          "up_adc_gpio_in",
+          "axi_ad9361_0/up_adc_gpio_in"
+        ]
+      },
+      "up_dac_gpio_in_1": {
+        "ports": [
+          "up_dac_gpio_in",
+          "axi_ad9361_0/up_dac_gpio_in"
+        ]
+      },
+      "up_enable_1": {
+        "ports": [
+          "up_enable",
+          "axi_ad9361_0/up_enable"
+        ]
+      },
+      "up_txnrx_1": {
+        "ports": [
+          "up_txnrx",
+          "axi_ad9361_0/up_txnrx"
+        ]
+      }
+    },
+    "addressing": {
+      "/axi_vip_0": {
+        "address_spaces": {
+          "Master_AXI": {
+            "segments": {
+              "SEG_axi_ad9361_0_axi_lite": {
+                "address_block": "/axi_ad9361_0/s_axi/axi_lite",
+                "offset": "0x44A00000",
+                "range": "64K"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

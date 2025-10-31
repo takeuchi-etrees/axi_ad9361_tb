@@ -1,0 +1,1 @@
+-wto "b8ecbcd164ce470fa958b90ab066493f" --incr --debug "typical" --relax --mt "8" -L "xil_defaultlib" -L "axi_infrastructure_v1_1_0" -L "axi_vip_v1_1_10" -L "uvm" -L "xilinx_vip" -L "unisims_ver" -L "unimacro_ver" -L "secureip" -L "xpm" --snapshot "axi_ad9361_tb_behav" "xil_defaultlib.axi_ad9361_tb" "xil_defaultlib.glbl" -log "elaborate.log" 

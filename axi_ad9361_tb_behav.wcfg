@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="axi_ad9361_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="axi_ad9361_tb" />
+            <top_module name="axi_vip_pkg" />
+            <top_module name="glbl" />
+            <top_module name="std" />
+            <top_module name="xil_common_vip_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="21,154.770 ns"></ZoomStartTime>
+      <ZoomEndTime time="21,754.771 ns"></ZoomEndTime>
+      <Cursor1Time time="20,353.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="250"></NameColumnWidth>
+      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="22" />
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_vip_0/aclk">
+      <obj_property name="ElementShortName">aclk</obj_property>
+      <obj_property name="ObjectShortName">aclk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_vip_0/aresetn">
+      <obj_property name="ElementShortName">aresetn</obj_property>
+      <obj_property name="ObjectShortName">aresetn</obj_property>
+   </wvobject>
+   <wvobject type="protoinst" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_vip_0/M_AXI">
+      <obj_property name="ElementShortName">M_AXI</obj_property>
+      <obj_property name="ObjectShortName">M_AXI</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/i_rx/i_up_adc_common/up_core_preset">
+      <obj_property name="ElementShortName">up_core_preset</obj_property>
+      <obj_property name="ObjectShortName">up_core_preset</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/i_rx/i_up_adc_common/adc_clk">
+      <obj_property name="ElementShortName">adc_clk</obj_property>
+      <obj_property name="ObjectShortName">adc_clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/i_rx/i_up_adc_common/i_core_rst_reg/rst">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/dac_data_i0">
+      <obj_property name="ElementShortName">dac_data_i0[15:0]</obj_property>
+      <obj_property name="ObjectShortName">dac_data_i0[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/dac_data_i1">
+      <obj_property name="ElementShortName">dac_data_i1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">dac_data_i1[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/dac_data_q0">
+      <obj_property name="ElementShortName">dac_data_q0[15:0]</obj_property>
+      <obj_property name="ObjectShortName">dac_data_q0[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/dac_data_q1">
+      <obj_property name="ElementShortName">dac_data_q1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">dac_data_q1[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/tx_clk_out_n">
+      <obj_property name="ElementShortName">tx_clk_out_n</obj_property>
+      <obj_property name="ObjectShortName">tx_clk_out_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/tx_clk_out_p">
+      <obj_property name="ElementShortName">tx_clk_out_p</obj_property>
+      <obj_property name="ObjectShortName">tx_clk_out_p</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/tx_data_out_n">
+      <obj_property name="ElementShortName">tx_data_out_n[5:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_data_out_n[5:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/axi_ad9361_tb/tx_data_out_p">
+      <obj_property name="ElementShortName">tx_data_out_p[5:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_data_out_p[5:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/tx_frame_out_n">
+      <obj_property name="ElementShortName">tx_frame_out_n</obj_property>
+      <obj_property name="ObjectShortName">tx_frame_out_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/tx_frame_out_p">
+      <obj_property name="ElementShortName">tx_frame_out_p</obj_property>
+      <obj_property name="ObjectShortName">tx_frame_out_p</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /tx_clk_out_p">
+      <obj_property name="ElementShortName">tx_clk_out_p</obj_property>
+      <obj_property name="ObjectShortName">tx_clk_out_p</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /tx_clk_out_n">
+      <obj_property name="ElementShortName">tx_clk_out_n</obj_property>
+      <obj_property name="ObjectShortName">tx_clk_out_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /i_tx_clk/tx_clk">
+      <obj_property name="ElementShortName">tx_clk</obj_property>
+      <obj_property name="ObjectShortName">tx_clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /i_tx_clk/tx_data_p">
+      <obj_property name="ElementShortName">tx_data_p</obj_property>
+      <obj_property name="ObjectShortName">tx_data_p</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /i_tx_clk/tx_data_n">
+      <obj_property name="ElementShortName">tx_data_n</obj_property>
+      <obj_property name="ObjectShortName">tx_data_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/axi_ad9361_tb/U_axi_ad9361_wrapper/sim_all_i/axi_ad9361_0/inst/\genblk2.i_dev_if /l_clk">
+      <obj_property name="ElementShortName">l_clk</obj_property>
+      <obj_property name="ObjectShortName">l_clk</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,137 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-405,-93",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r4  2019-12-20 bk=1.5203 VDI=41 GEI=36 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace port port-id_rx_clk_in_p -pg 1 -lvl 0 -x -30 -y 200 -defaultsOSRD
+preplace port port-id_rx_clk_in_n -pg 1 -lvl 0 -x -30 -y 180 -defaultsOSRD
+preplace port port-id_rx_frame_in_p -pg 1 -lvl 0 -x -30 -y 160 -defaultsOSRD
+preplace port port-id_rx_frame_in_n -pg 1 -lvl 0 -x -30 -y 220 -defaultsOSRD
+preplace port port-id_dac_sync_in -pg 1 -lvl 0 -x -30 -y 280 -defaultsOSRD
+preplace port port-id_tdd_sync -pg 1 -lvl 0 -x -30 -y 300 -defaultsOSRD
+preplace port port-id_gps_pps -pg 1 -lvl 0 -x -30 -y 320 -defaultsOSRD
+preplace port port-id_delay_clk -pg 1 -lvl 0 -x -30 -y 390 -defaultsOSRD
+preplace port port-id_clk -pg 1 -lvl 0 -x -30 -y 410 -defaultsOSRD
+preplace port port-id_adc_dovf -pg 1 -lvl 0 -x -30 -y 430 -defaultsOSRD
+preplace port port-id_dac_dunf -pg 1 -lvl 0 -x -30 -y 530 -defaultsOSRD
+preplace port port-id_s_axi_aclk -pg 1 -lvl 0 -x -30 -y 550 -defaultsOSRD
+preplace port port-id_s_axi_aresetn -pg 1 -lvl 0 -x -30 -y 570 -defaultsOSRD
+preplace port port-id_up_enable -pg 1 -lvl 0 -x -30 -y 590 -defaultsOSRD
+preplace port port-id_up_txnrx -pg 1 -lvl 0 -x -30 -y 610 -defaultsOSRD
+preplace port port-id_tx_clk_out_p -pg 1 -lvl 3 -x 770 -y 60 -defaultsOSRD
+preplace port port-id_tx_clk_out_n -pg 1 -lvl 3 -x 770 -y 80 -defaultsOSRD
+preplace port port-id_tx_frame_out_p -pg 1 -lvl 3 -x 770 -y 100 -defaultsOSRD
+preplace port port-id_tx_frame_out_n -pg 1 -lvl 3 -x 770 -y 120 -defaultsOSRD
+preplace port port-id_enable -pg 1 -lvl 3 -x 770 -y 180 -defaultsOSRD
+preplace port port-id_txnrx -pg 1 -lvl 3 -x 770 -y 200 -defaultsOSRD
+preplace port port-id_dac_sync_out -pg 1 -lvl 3 -x 770 -y 220 -defaultsOSRD
+preplace port port-id_tdd_sync_cntr -pg 1 -lvl 3 -x 770 -y 240 -defaultsOSRD
+preplace port port-id_gps_pps_irq -pg 1 -lvl 3 -x 770 -y 260 -defaultsOSRD
+preplace port port-id_l_clk -pg 1 -lvl 3 -x 770 -y 280 -defaultsOSRD
+preplace port port-id_rst -pg 1 -lvl 3 -x 770 -y 300 -defaultsOSRD
+preplace port port-id_adc_enable_i0 -pg 1 -lvl 3 -x 770 -y 320 -defaultsOSRD
+preplace port port-id_adc_valid_i0 -pg 1 -lvl 3 -x 770 -y 340 -defaultsOSRD
+preplace port port-id_adc_enable_q0 -pg 1 -lvl 3 -x 770 -y 380 -defaultsOSRD
+preplace port port-id_adc_valid_q0 -pg 1 -lvl 3 -x 770 -y 400 -defaultsOSRD
+preplace port port-id_adc_enable_i1 -pg 1 -lvl 3 -x 770 -y 440 -defaultsOSRD
+preplace port port-id_adc_valid_i1 -pg 1 -lvl 3 -x 770 -y 460 -defaultsOSRD
+preplace port port-id_adc_enable_q1 -pg 1 -lvl 3 -x 770 -y 500 -defaultsOSRD
+preplace port port-id_adc_valid_q1 -pg 1 -lvl 3 -x 770 -y 520 -defaultsOSRD
+preplace port port-id_adc_r1_mode -pg 1 -lvl 3 -x 770 -y 560 -defaultsOSRD
+preplace port port-id_dac_enable_i0 -pg 1 -lvl 3 -x 770 -y 580 -defaultsOSRD
+preplace port port-id_dac_valid_i0 -pg 1 -lvl 3 -x 770 -y 600 -defaultsOSRD
+preplace port port-id_dac_enable_q0 -pg 1 -lvl 3 -x 770 -y 620 -defaultsOSRD
+preplace port port-id_dac_valid_q0 -pg 1 -lvl 3 -x 770 -y 640 -defaultsOSRD
+preplace port port-id_dac_enable_i1 -pg 1 -lvl 3 -x 770 -y 660 -defaultsOSRD
+preplace port port-id_dac_valid_i1 -pg 1 -lvl 3 -x 770 -y 680 -defaultsOSRD
+preplace port port-id_dac_enable_q1 -pg 1 -lvl 3 -x 770 -y 700 -defaultsOSRD
+preplace port port-id_dac_valid_q1 -pg 1 -lvl 3 -x 770 -y 720 -defaultsOSRD
+preplace port port-id_dac_r1_mode -pg 1 -lvl 3 -x 770 -y 740 -defaultsOSRD
+preplace port port-id_aclk_0 -pg 1 -lvl 0 -x -30 -y 350 -defaultsOSRD
+preplace port port-id_aresetn_0 -pg 1 -lvl 0 -x -30 -y 370 -defaultsOSRD
+preplace portBus rx_data_in_p -pg 1 -lvl 0 -x -30 -y 240 -defaultsOSRD
+preplace portBus rx_data_in_n -pg 1 -lvl 0 -x -30 -y 260 -defaultsOSRD
+preplace portBus dac_data_i0 -pg 1 -lvl 0 -x -30 -y 450 -defaultsOSRD
+preplace portBus dac_data_q0 -pg 1 -lvl 0 -x -30 -y 470 -defaultsOSRD
+preplace portBus dac_data_i1 -pg 1 -lvl 0 -x -30 -y 490 -defaultsOSRD
+preplace portBus dac_data_q1 -pg 1 -lvl 0 -x -30 -y 510 -defaultsOSRD
+preplace portBus up_dac_gpio_in -pg 1 -lvl 0 -x -30 -y 630 -defaultsOSRD
+preplace portBus up_adc_gpio_in -pg 1 -lvl 0 -x -30 -y 650 -defaultsOSRD
+preplace portBus tx_data_out_p -pg 1 -lvl 3 -x 770 -y 140 -defaultsOSRD
+preplace portBus tx_data_out_n -pg 1 -lvl 3 -x 770 -y 160 -defaultsOSRD
+preplace portBus adc_data_i0 -pg 1 -lvl 3 -x 770 -y 360 -defaultsOSRD
+preplace portBus adc_data_q0 -pg 1 -lvl 3 -x 770 -y 420 -defaultsOSRD
+preplace portBus adc_data_i1 -pg 1 -lvl 3 -x 770 -y 480 -defaultsOSRD
+preplace portBus adc_data_q1 -pg 1 -lvl 3 -x 770 -y 540 -defaultsOSRD
+preplace portBus up_dac_gpio_out -pg 1 -lvl 3 -x 770 -y 760 -defaultsOSRD
+preplace portBus up_adc_gpio_out -pg 1 -lvl 3 -x 770 -y 780 -defaultsOSRD
+preplace inst axi_ad9361_0 -pg 1 -lvl 2 -x 570 -y 420 -defaultsOSRD
+preplace inst axi_vip_0 -pg 1 -lvl 1 -x 170 -y 360 -defaultsOSRD
+preplace netloc rx_clk_in_p_1 1 0 2 0J 180 390
+preplace netloc rx_clk_in_n_1 1 0 2 -10J 190 320
+preplace netloc rx_frame_in_p_1 1 0 2 NJ 160 380
+preplace netloc rx_frame_in_n_1 1 0 2 NJ 220 370
+preplace netloc rx_data_in_p_1 1 0 2 NJ 240 340
+preplace netloc rx_data_in_n_1 1 0 2 NJ 260 320
+preplace netloc dac_sync_in_1 1 0 2 20J 210 350
+preplace netloc tdd_sync_1 1 0 2 10J 200 360
+preplace netloc gps_pps_1 1 0 2 50J 290 290
+preplace netloc delay_clk_1 1 0 2 40J 250 300
+preplace netloc clk_1 1 0 2 30J 230 310
+preplace netloc adc_dovf_1 1 0 2 NJ 430 N
+preplace netloc dac_data_i0_1 1 0 2 NJ 450 N
+preplace netloc dac_data_q0_1 1 0 2 NJ 470 N
+preplace netloc dac_data_i1_1 1 0 2 NJ 490 N
+preplace netloc dac_data_q1_1 1 0 2 NJ 510 N
+preplace netloc dac_dunf_1 1 0 2 NJ 530 N
+preplace netloc up_enable_1 1 0 2 NJ 590 N
+preplace netloc up_txnrx_1 1 0 2 NJ 610 N
+preplace netloc up_dac_gpio_in_1 1 0 2 NJ 630 N
+preplace netloc up_adc_gpio_in_1 1 0 2 NJ 650 N
+preplace netloc axi_ad9361_0_tx_clk_out_p 1 2 1 N 60
+preplace netloc axi_ad9361_0_tx_clk_out_n 1 2 1 N 80
+preplace netloc axi_ad9361_0_tx_frame_out_p 1 2 1 N 100
+preplace netloc axi_ad9361_0_tx_frame_out_n 1 2 1 N 120
+preplace netloc axi_ad9361_0_tx_data_out_p 1 2 1 N 140
+preplace netloc axi_ad9361_0_tx_data_out_n 1 2 1 N 160
+preplace netloc axi_ad9361_0_enable 1 2 1 N 180
+preplace netloc axi_ad9361_0_txnrx 1 2 1 N 200
+preplace netloc axi_ad9361_0_dac_sync_out 1 2 1 N 220
+preplace netloc axi_ad9361_0_tdd_sync_cntr 1 2 1 N 240
+preplace netloc axi_ad9361_0_gps_pps_irq 1 2 1 N 260
+preplace netloc axi_ad9361_0_l_clk 1 2 1 N 280
+preplace netloc axi_ad9361_0_rst 1 2 1 N 300
+preplace netloc axi_ad9361_0_adc_enable_i0 1 2 1 N 320
+preplace netloc axi_ad9361_0_adc_valid_i0 1 2 1 N 340
+preplace netloc axi_ad9361_0_adc_data_i0 1 2 1 N 360
+preplace netloc axi_ad9361_0_adc_enable_q0 1 2 1 N 380
+preplace netloc axi_ad9361_0_adc_valid_q0 1 2 1 N 400
+preplace netloc axi_ad9361_0_adc_data_q0 1 2 1 N 420
+preplace netloc axi_ad9361_0_adc_enable_i1 1 2 1 N 440
+preplace netloc axi_ad9361_0_adc_valid_i1 1 2 1 N 460
+preplace netloc axi_ad9361_0_adc_data_i1 1 2 1 N 480
+preplace netloc axi_ad9361_0_adc_enable_q1 1 2 1 N 500
+preplace netloc axi_ad9361_0_adc_valid_q1 1 2 1 N 520
+preplace netloc axi_ad9361_0_adc_data_q1 1 2 1 N 540
+preplace netloc axi_ad9361_0_adc_r1_mode 1 2 1 N 560
+preplace netloc axi_ad9361_0_dac_enable_i0 1 2 1 N 580
+preplace netloc axi_ad9361_0_dac_valid_i0 1 2 1 N 600
+preplace netloc axi_ad9361_0_dac_enable_q0 1 2 1 N 620
+preplace netloc axi_ad9361_0_dac_valid_q0 1 2 1 N 640
+preplace netloc axi_ad9361_0_dac_enable_i1 1 2 1 N 660
+preplace netloc axi_ad9361_0_dac_valid_i1 1 2 1 N 680
+preplace netloc axi_ad9361_0_dac_enable_q1 1 2 1 N 700
+preplace netloc axi_ad9361_0_dac_valid_q1 1 2 1 N 720
+preplace netloc axi_ad9361_0_dac_r1_mode 1 2 1 N 740
+preplace netloc axi_ad9361_0_up_dac_gpio_out 1 2 1 N 760
+preplace netloc axi_ad9361_0_up_adc_gpio_out 1 2 1 N 780
+preplace netloc aclk_0_1 1 0 2 70 280 270
+preplace netloc aresetn_0_1 1 0 2 60 270 280
+preplace netloc axi_vip_0_M_AXI 1 1 1 330 190n
+levelinfo -pg 1 -30 170 570 770
+pagesize -pg 1 -db -bbox -sgen -240 0 990 840
+"
+}
+

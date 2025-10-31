@@ -1,0 +1,59 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/ipshared/ec67/hdl" --include "/tools/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_addsub.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/xilinx/common/ad_data_clk.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/xilinx/common/ad_data_in.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/xilinx/common/ad_data_out.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_datafmt.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/xilinx/common/ad_dcfilter.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds_1.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds_2.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds_cordic_pipe.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds_sine.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_dds_sine_cordic.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_iqcor.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/xilinx/common/ad_mul.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_pnmon.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_pps_receiver.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_rst.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/ad_tdd_control.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/xilinx/axi_ad9361_cmos_if.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/xilinx/axi_ad9361_lvds_if.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_rx.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_rx_channel.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_rx_pnmon.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_tdd.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_tdd_if.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_tx.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361_tx_channel.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_adc_channel.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_adc_common.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_axi.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_clock_mon.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_dac_channel.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_dac_common.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_delay_cntrl.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_tdd_cntrl.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_xfer_cntrl.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/common/up_xfer_status.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ipshared/b553/axi_ad9361.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ip/sim_all_axi_ad9361_0_0/sim/sim_all_axi_ad9361_0_0.v" \
+
+sv xil_defaultlib  --include "../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/ipshared/ec67/hdl" --include "/tools/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ip/sim_all_axi_vip_0_0/sim/sim_all_axi_vip_0_0_pkg.sv" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/ip/sim_all_axi_vip_0_0/sim/sim_all_axi_vip_0_0.sv" \
+
+verilog xil_defaultlib  --include "../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/ipshared/ec67/hdl" --include "/tools/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/synth/sim_all.v" \
+"../../../../axi_ad9361_tb.ip_user_files/bd/sim_all/sim/sim_all.v" \
+"../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/hdl/sim_all_wrapper.v" \
+
+sv xil_defaultlib  --include "../../../../axi_ad9361_tb.gen/sim_1/bd/sim_all/ipshared/ec67/hdl" --include "/tools/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../axi_ad9361_tb.srcs/sim_1/new/axi_ad9361_tb.sv" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

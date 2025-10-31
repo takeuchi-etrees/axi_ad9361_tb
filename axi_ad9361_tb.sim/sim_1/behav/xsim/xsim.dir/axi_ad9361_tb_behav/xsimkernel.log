@@ -1,0 +1,4 @@
+Running: xsim.dir/axi_ad9361_tb_behav/xsimk -simmode gui -wdb axi_ad9361_tb_behav.wdb -simrunnum 0 -socket 39573
+Design successfully loaded
+Design Loading Memory Usage: 48544 KB (Peak: 48544 KB)
+Design Loading CPU Usage: 40 ms
