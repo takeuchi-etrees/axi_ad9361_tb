@@ -245,28 +245,6 @@ module axi_ad9361_tb;
     sim_all_axi_vip_0_0_mst_t   vip_agent;
     axi_transaction wr_transaction, rd_transaction;
 
-/*
-    task init_agent();
-        agent = new("master vip agent", U_axi_ad9361_wrapper.sim_all_i.axi_vip_0.inst.IF);
-        agent.start_master();
-    endtask
-
-    // Transaction method
-    task wr_tran();
-        axi_transaction  wr_transaction;
-        wr_transaction   = agent.wr_driver.create_transaction( "write transaction with randomization");
-        WR_TRANSACTION_FAIL: assert(wr_transaction.randomize());
-        agent.wr_driver.send(wr_transaction);
-    endtask
-
-    task rd_tran();
-        axi_transaction  rd_transaction;
-        rd_transaction   = agent.rd_driver.create_transaction("read transaction with randomization");
-        RD_TRANSACTION_FAIL_1a:assert(rd_transaction.randomize());
-        agent.rd_driver.send(rd_transaction);
-    endtask
-*/
-
     // Testscenario
     initial begin
 
@@ -300,15 +278,6 @@ module axi_ad9361_tb;
         wr_transaction.set_data_block(32'haaaa_aaaa);
         vip_agent.wr_driver.send(wr_transaction);
                
-/*
-        clk_dly(100);
-
-        wr_tran();
-
-        clk_dly(100);
-
-        rd_tran();
-*/
         clk_dly(100);
         $finish(2);
     end  
