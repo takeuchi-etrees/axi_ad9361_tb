@@ -177,7 +177,7 @@ module axi_ad9361_tb;
             rx_frame_state = rx_frame_state + 4'd1;
             
             
-    assign rx_frame_in_p = rx_frame_state[1];
+    assign rx_frame_in_p = ~rx_frame_state[1];
     assign rx_frame_in_n = ~rx_frame_in_p;
     
     reg[11:0] rx_data_in_i;
@@ -193,9 +193,18 @@ module axi_ad9361_tb;
               rx_data_in_i <= rx_data_in_i + 12'h001;
               rx_data_in_q <= rx_data_in_q - 12'h001;
             end
-        
+            
+    wire[5:0] rx_data_in_i_upper;
+    wire[5:0] rx_data_in_i_lower;
+    wire[5:0] rx_data_in_q_upper;
+    wire[5:0] rx_data_in_q_lower;
     
-    always @( rx_frame_state or rx_data_in_i or rx_data_in_q) begin
+    assign rx_data_in_i_upper = rx_data_in_i[11:6];
+    assign rx_data_in_i_lower = rx_data_in_i[ 5:0];
+    assign rx_data_in_q_upper = rx_data_in_q[11:6];
+    assign rx_data_in_q_lower = rx_data_in_q[ 5:0];
+    
+    always @( posedge rx_clk_in_p ) begin
       case (rx_frame_state[1:0])
         2'b00 : rx_data_in_p = rx_data_in_i[11:6];
         2'b01 : rx_data_in_p = rx_data_in_q[11:6];
