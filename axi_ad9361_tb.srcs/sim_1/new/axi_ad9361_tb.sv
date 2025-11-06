@@ -39,7 +39,7 @@ module axi_ad9361_tb;
   wire adc_valid_i1;
   wire adc_valid_q0;
   wire adc_valid_q1;
-  reg  clk;
+  wire clk;
   wire [15:0]dac_data_i0;
   wire [15:0]dac_data_i1;
   wire [15:0]dac_data_q0;
@@ -50,7 +50,7 @@ module axi_ad9361_tb;
   wire dac_enable_q0;
   wire dac_enable_q1;
   wire dac_r1_mode;
-  reg dac_sync_in;
+  reg  dac_sync_in;
   wire dac_sync_out;
   wire dac_valid_i0;
   wire dac_valid_i1;
@@ -58,7 +58,7 @@ module axi_ad9361_tb;
   wire dac_valid_q1;
   wire delay_clk;
   wire enable;
-  reg gps_pps;
+  reg  gps_pps;
   wire gps_pps_irq;
   wire l_clk;
   wire rst;
@@ -102,7 +102,7 @@ module axi_ad9361_tb;
     .adc_valid_i1(adc_valid_i1),
     .adc_valid_q0(adc_valid_q0),
     .adc_valid_q1(adc_valid_q1),
-    .clk(l_clk),
+    .clk(clk),
     .dac_data_i0(dac_data_i0),
     .dac_data_i1(dac_data_i1),
     .dac_data_q0(dac_data_q0),
@@ -150,45 +150,57 @@ module axi_ad9361_tb;
     .up_txnrx(up_txnrx)
   );
 
-
-  initial begin
-    clk = 0;
-  end
-  
-  always begin
-    #10;
-    clk = ~clk;
-  end
-
       
     localparam int LP_CLK_PERI = 100;
     localparam int LP_RST_PERI = 777;
-    localparam int LP_RX_CLK_PERI = 100;
+    localparam int LP_RX_CLK_PERI = 8;
     
     // DUT instance
     logic aresetn, aclk;
 
-    reg[3:0] rx_frame_state;
+    reg rx_clk_div2;
+    reg[3:0] rx_state;
     
-    always@ (posedge rx_clk_in_p or negedge aresetn)
-        if (aresetn == '0)
-            rx_frame_state <= 4'd0;
-        else
-            rx_frame_state = rx_frame_state + 4'd1;
+    always @( rx_state ) begin
+      case( rx_state[0] )
+        1'b0 : rx_clk_in_p = '1;
+        1'b1 : rx_clk_in_p = '0;
+      endcase
+    end  
+        
+    assign rx_clk_in_n = ~rx_clk_in_p;
+    
+    always @( posedge rx_clk_div2 or negedge aresetn ) begin
+      if (aresetn == '0)
+        rx_state <= 4'd0;
+      else
+        rx_state <= rx_state + 4'd1;
+    end
             
-            
-    assign rx_frame_in_p = ~rx_frame_state[1];
+    reg rx_frame_in;
+    
+    always @( rx_state ) begin
+      case( rx_state[2:1] )
+        2'b00 : rx_frame_in = '1;
+        2'b01 : rx_frame_in = '1;
+        2'b10 : rx_frame_in = '0;
+        2'b11 : rx_frame_in = '0;
+      endcase
+    end  
+    
+    assign #1 rx_frame_in_p = rx_frame_in;
     assign rx_frame_in_n = ~rx_frame_in_p;
     
     reg[11:0] rx_data_in_i;
     reg[11:0] rx_data_in_q;
-    always @ (posedge rx_clk_in_p or negedge aresetn)
+    
+    always @ (posedge rx_clk_div2 or negedge aresetn)
         if (aresetn == '0) begin
           rx_data_in_i = 12'h000;
           rx_data_in_q = 12'h000;
         end
         else
-          if (rx_frame_state[1:0] == 2'b11)
+          if (rx_state[2:0] == 3'b111)
             begin
               rx_data_in_i <= rx_data_in_i + 12'h001;
               rx_data_in_q <= rx_data_in_q - 12'h001;
@@ -204,24 +216,25 @@ module axi_ad9361_tb;
     assign rx_data_in_q_upper = rx_data_in_q[11:6];
     assign rx_data_in_q_lower = rx_data_in_q[ 5:0];
     
-    always @( posedge rx_clk_in_p ) begin
-      case (rx_frame_state[1:0])
-        2'b00 : rx_data_in_p = rx_data_in_i[11:6];
-        2'b01 : rx_data_in_p = rx_data_in_q[11:6];
-        2'b10 : rx_data_in_p = rx_data_in_i[ 5:0];
-        2'b11 : rx_data_in_p = rx_data_in_q[ 5:0];
+    reg[5:0] rx_data_in;
+    
+    always @( rx_state or rx_data_in_i or rx_data_in_q ) begin
+      case (rx_state[1:0])
+        2'b00 : rx_data_in = rx_data_in_i[11:6];
+        2'b01 : rx_data_in = rx_data_in_q[11:6];
+        2'b10 : rx_data_in = rx_data_in_i[ 5:0];
+        2'b11 : rx_data_in = rx_data_in_q[ 5:0];
       endcase        
     end
     
-    
+    assign #1 rx_data_in_p = rx_data_in;
+    assign rx_data_in_n = ~rx_data_in_p;
+        
     assign dac_data_i0 = 16'hfff0;
     assign dac_data_i1 = 16'hfff0;
     assign dac_data_q0 = 16'hfff0;
     assign dac_data_q1 = 16'hfff0;
-    
-    assign rx_data_in_n = ~rx_data_in_p;
             
-
     task rst_gen();
         aresetn = '0;
         #(LP_RST_PERI);
@@ -233,12 +246,11 @@ module axi_ad9361_tb;
         forever #(LP_CLK_PERI/2) aclk = ~aclk;
     endtask
     
-    task rx_clk_gen();
-        rx_clk_in_p = '0;
-        forever #(LP_RX_CLK_PERI/2) rx_clk_in_p = ~rx_clk_in_p;
+    task rx_clk_div2_gen();
+        rx_clk_div2 = '0;
+        forever #(LP_RX_CLK_PERI/4) rx_clk_div2 = ~rx_clk_div2;
     endtask
     
-    assign rx_clk_in_n = ~rx_clk_in_p;
 
     task clk_dly(int n);
         repeat(n) @(posedge aclk);
@@ -248,6 +260,7 @@ module axi_ad9361_tb;
     assign s_axi_aresetn = aresetn;
 
     assign #10 delay_clk = aclk;
+    assign #1 clk = l_clk;
 
     // VIP decreation
 //    sim_all_axi_vip_0_0_mst_t   agent;
@@ -260,7 +273,7 @@ module axi_ad9361_tb;
         fork
 //           init_agent();
             clk_gen();
-            rx_clk_gen();
+            rx_clk_div2_gen();
             rst_gen();
         join_none
         
