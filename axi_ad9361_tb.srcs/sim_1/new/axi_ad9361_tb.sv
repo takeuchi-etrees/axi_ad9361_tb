@@ -103,15 +103,15 @@ module axi_ad9361_tb;
     .adc_valid_q0(adc_valid_q0),
     .adc_valid_q1(adc_valid_q1),
     .clk(clk),
-    .dac_data_i0(dac_data_i0),
-    .dac_data_i1(dac_data_i1),
-    .dac_data_q0(dac_data_q0),
-    .dac_data_q1(dac_data_q1),
+    .dac_data_i0({ adc_data_i0[11:0], 4'b0000 }),
+    .dac_data_i1({ adc_data_i1[11:0], 4'b0000 }),
+    .dac_data_q0({ adc_data_q0[11:0], 4'b0000 }),
+    .dac_data_q1({ adc_data_q1[11:0], 4'b0000 }),
     .dac_dunf(dac_dunf),
-    .dac_enable_i0(dac_enable_i0),
-    .dac_enable_i1(dac_enable_i1),
-    .dac_enable_q0(dac_enable_q0),
-    .dac_enable_q1(dac_enable_q1),
+    .dac_enable_i0(adc_enable_i0),
+    .dac_enable_i1(adc_enable_i1),
+    .dac_enable_q0(adc_enable_q0),
+    .dac_enable_q1(adc_enable_q1),
     .dac_r1_mode(dac_r1_mode),
     .dac_sync_in(dac_sync_in),
     .dac_sync_out(dac_sync_out),
@@ -287,11 +287,18 @@ module axi_ad9361_tb;
         // Create a write transaction
         wr_transaction = vip_agent.wr_driver.create_transaction("write transaction");
         
-        //
-        wr_transaction.set_write_cmd(32'h44a0_0040, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
-        wr_transaction.set_data_block(32'hffff_ffff);
-        vip_agent.wr_driver.send(wr_transaction);
         
+        // up_adc_common.v
+        // COMMON_ID[5:0] = 0x00, up_waddr[6:0] = 0x10
+        // up_wdata[2] = up_adc_clk_enb
+        // up_wdata[1] = up_mmcm_resetn
+        // up_wdata[0] = up_resetn
+        wr_transaction.set_write_cmd(32'h44a0_0040, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0007);
+        vip_agent.wr_driver.send(wr_transaction);
+
+        
+/* DO NOT DELETE            
         wr_transaction.set_write_cmd(32'h44a0_4040, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
         wr_transaction.set_data_block(32'hffff_ffff);
         vip_agent.wr_driver.send(wr_transaction);
@@ -299,7 +306,120 @@ module axi_ad9361_tb;
         wr_transaction.set_write_cmd(32'h44a0_404c, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
         wr_transaction.set_data_block(32'haaaa_aaaa);
         vip_agent.wr_driver.send(wr_transaction);
-               
+        
+*/
+
+        
+        // up_dac_common.v
+        // COMMON_ID[5:0] = 0x10, up_waddr[6:0] = 0x10
+        // up_wdata[2] = up_dac_clk_enb
+        // up_wdata[1] = up_mmcm_resetn
+        // up_wdata[0] = up_resetn
+        wr_transaction.set_write_cmd(32'h44a0_4040, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0007);
+        vip_agent.wr_driver.send(wr_transaction);
+        
+        // up_dac_common.v
+        // COMMON_ID[5:0] = 0x10, up_waddr[6:0] = 0x13
+        // up_wdata[15:0] = up_dac_datarate 
+        wr_transaction.set_write_cmd(32'h44a0_404c, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0003);
+        vip_agent.wr_driver.send(wr_transaction);     
+
+
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x0, up_waddr[3:0] = 0x6
+        // up_wdata[3:0] = up_dac_data_sel
+        wr_transaction.set_write_cmd(32'h44a0_4418, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0002);
+        vip_agent.wr_driver.send(wr_transaction);
+        
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x0, up_waddr[3:0] = 0x5
+        // up_wdata[2] = up_dac_iqcor_enb     
+        wr_transaction.set_write_cmd(32'h44a0_4414, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0004);
+        vip_agent.wr_driver.send(wr_transaction);
+ 
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x0, up_waddr[3:0] = 0x7
+        // up_wdata[31:16] = up_dac_iqcor_coeff_1
+        // up_wdata[15: 0] = up_dac_iqcor_coeff_2
+        wr_transaction.set_write_cmd(32'h44a0_441c, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h4000_0000);
+        vip_agent.wr_driver.send(wr_transaction);       
+ 
+   
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x1, up_waddr[3:0] = 0x6
+        // up_wdata[3:0] = up_dac_data_sel        
+        wr_transaction.set_write_cmd(32'h44a0_4458, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0002);
+        vip_agent.wr_driver.send(wr_transaction);
+                      
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x1, up_waddr[3:0] = 0x5
+        // up_wdata[2] = up_dac_iqcor_enb               
+        wr_transaction.set_write_cmd(32'h44a0_4454, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0004);
+        vip_agent.wr_driver.send(wr_transaction);
+     
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x1, up_waddr[3:0] = 0x7
+        // up_wdata[31:16] = up_dac_iqcor_coeff_1
+        // up_wdata[15: 0] = up_dac_iqcor_coeff_2
+        wr_transaction.set_write_cmd(32'h44a0_445c, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_4000);
+        vip_agent.wr_driver.send(wr_transaction);
+ 
+ 
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x2, up_waddr[3:0] = 0x6
+        // up_wdata[3:0] = up_dac_data_sel        
+        wr_transaction.set_write_cmd(32'h44a0_4498, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0002);
+        vip_agent.wr_driver.send(wr_transaction);
+                      
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x2, up_waddr[3:0] = 0x5
+        // up_wdata[2] = up_dac_iqcor_enb               
+        wr_transaction.set_write_cmd(32'h44a0_4494, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0004);
+        vip_agent.wr_driver.send(wr_transaction);
+     
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x2, up_waddr[3:0] = 0x7
+        // up_wdata[31:16] = up_dac_iqcor_coeff_1
+        // up_wdata[15: 0] = up_dac_iqcor_coeff_2
+        wr_transaction.set_write_cmd(32'h44a0_449c, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h4000_0000);
+        vip_agent.wr_driver.send(wr_transaction);
+        
+ 
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x3, up_waddr[3:0] = 0x6
+        // up_wdata[3:0] = up_dac_data_sel        
+        wr_transaction.set_write_cmd(32'h44a0_44d8, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0002);
+        vip_agent.wr_driver.send(wr_transaction);
+                      
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x3, up_waddr[3:0] = 0x5
+        // up_wdata[2] = up_dac_iqcor_enb               
+        wr_transaction.set_write_cmd(32'h44a0_44d4, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_0004);
+        vip_agent.wr_driver.send(wr_transaction);
+     
+        // up_dac_channel.v
+        // COMMON_ID[5:0] = 0x11, CHANNEL_ID[3:0] = 0x3, up_waddr[3:0] = 0x7
+        // up_wdata[31:16] = up_dac_iqcor_coeff_1
+        // up_wdata[15: 0] = up_dac_iqcor_coeff_2
+        wr_transaction.set_write_cmd(32'h44a0_44dc, XIL_AXI_BURST_TYPE_INCR, 0, 0, xil_axi_size_t'(xil_clog2((32)/8)));
+        wr_transaction.set_data_block(32'h0000_4000);
+        vip_agent.wr_driver.send(wr_transaction);
+       
+       
+       
         clk_dly(100);
         $finish(2);
     end  
